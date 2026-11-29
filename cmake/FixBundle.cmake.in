@@ -5,3 +5,11 @@
 #=============================================================================
 include(BundleUtilities)
 fixup_bundle("@GCOMPRIS_BUNDLE@" "@GCOMPRIS_OTHER_LIBS@" "@Qt6_DIR@/../..;@QT_LIBS_DIRECTORY@/")
+
+if(CMAKE_HOST_APPLE)
+  # fixup_bundle modifies the binaries, which invalidates their code signature.
+  # Apple Silicon does not run code with an invalid signature, so sign again (ad-hoc).
+  # The libraries outside of Frameworks are not handled by --deep, sign them first.
+  execute_process(COMMAND find "@GCOMPRIS_BUNDLE@" -name "*.dylib" -exec codesign --force --sign - {} +)
+  execute_process(COMMAND codesign --force --deep --sign - "@GCOMPRIS_BUNDLE@")
+endif()

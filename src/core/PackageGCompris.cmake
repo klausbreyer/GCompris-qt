@@ -54,6 +54,8 @@ if(BUILD_STANDALONE)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}windowsmediaplugin)
   elseif(APPLE)
     list(APPEND _qt_plugins2 multimedia/${_lib_prefix}darwinmediaplugin)
+    # Native TLS backend, there is no OpenSSL in the bundle
+    list(APPEND _qt_plugins2 tls/${_lib_prefix}qsecuretransportbackend)
   endif()
 
    set(_qml_plugins

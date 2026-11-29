@@ -46,7 +46,9 @@ function(getQtPluginsPath _path)
       # try $_lib_dir/../plugins (Qt installer)
       get_filename_component(_lib_dir_base ${_lib_dir} PATH)
       if(APPLE)
-        set(_plugin_root ${_lib_dir_base}/../plugins)
+        # Qt is a framework there, so the library is not directly in lib/.
+        # Use the plugins path given by Qt itself
+        set(_plugin_root ${QT6_INSTALL_PREFIX}/${QT6_INSTALL_PLUGINS})
       else()
         set(_plugin_root ${_lib_dir_base}/plugins)
       endif()
